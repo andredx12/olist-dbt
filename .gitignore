@@ -1,0 +1,15 @@
+# dados e banco gerados na execução
+data/
+*.duckdb
+*.duckdb.wal
+
+# dbt
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
