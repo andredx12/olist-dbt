@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_pedidos
+    description: Um registro por pedido, com as datas já convertidas.
+    columns:
+      - name: pedido_id
+        data_tests: [unique, not_null]
+      - name: cliente_pedido_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_clientes'), field: cliente_pedido_id}
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [created, approved, processing, invoiced, shipped, delivered, canceled, unavailable]
+      - name: comprado_em
+        data_tests: [not_null]
+
+  - name: stg_itens
+    description: Um registro por item de pedido.
+    columns:
+      - name: pedido_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_pedidos'), field: pedido_id}
+      - name: produto_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_produtos'), field: produto_id}
+      - name: vendedor_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_vendedores'), field: vendedor_id}
+      - name: preco
+        data_tests: [not_null]
+
+  - name: stg_pagamentos
+    description: Um registro por pagamento. Um pedido pode ter vários, por exemplo voucher e cartão.
+    columns:
+      - name: pedido_id
+        data_tests: [not_null]
+      - name: tipo
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [credit_card, boleto, voucher, debit_card, not_defined]
+
+  - name: stg_avaliacoes
+    description: Avaliações como vieram da fonte. O mesmo pedido pode ter mais de uma.
+    columns:
+      - name: nota
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5], quote: false}
+
+  - name: stg_clientes
+    columns:
+      - name: cliente_pedido_id
+        data_tests: [unique, not_null]
+      - name: cliente_id
+        data_tests: [not_null]
+
+  - name: stg_produtos
+    columns:
+      - name: produto_id
+        data_tests: [unique, not_null]
+
+  - name: stg_vendedores
+    columns:
+      - name: vendedor_id
+        data_tests: [unique, not_null]
