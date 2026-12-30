@@ -1,0 +1,32 @@
+name: dbt build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OLIST_DIR: dados/datasets
+    steps:
+      - uses: actions/checkout@v6
+
+      # uso a cópia dos CSVs que a própria Olist mantém no GitHub
+      - uses: actions/checkout@v6
+        with:
+          repository: olist/work-at-olist-data
+          path: dados
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Construir modelos e rodar testes
+        run: dbt build --profiles-dir .
