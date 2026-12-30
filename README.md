@@ -10,10 +10,10 @@ Neste projeto eu modelei com dbt os 99.441 pedidos públicos da Olist, de 2016 a
 
 ## O que eu encontrei
 
-- **Atraso e nota baixa andam juntos.** Pedidos no prazo têm nota média 4,29. Com mais de 7 dias de atraso, a média cai para 1,70 e 70% dos clientes dão nota 1.
-- **Só 6,8% dos pedidos atrasaram**. O prazo prometido é folgado: metade das entregas chega 12 dias ou mais antes do previsto.
-- **O prazo depende muito do estado.** São 8,7 dias em média em SP e 23,7 no Pará.
-- **Quase ninguém volta.** Só 3% dos 93.358 clientes compraram mais de uma vez, e eles respondem por 5,5% do faturamento.
+- **Vi que atraso e nota baixa andam juntos.** Pedidos no prazo têm nota média 4,29. Com mais de 7 dias de atraso, a média cai para 1,70 e 70% dos clientes dão nota 1.
+- **Contei só 6,8% de pedidos atrasados**. O prazo prometido é folgado: metade das entregas chega 12 dias ou mais antes do previsto.
+- **Notei que o prazo depende muito do estado.** São 8,7 dias em média em SP e 23,7 no Pará.
+- **Descobri que quase ninguém volta.** Só 3% dos 93.358 clientes compraram mais de uma vez, e eles respondem por 5,5% do faturamento.
 
 Trato a relação entre atraso e nota como associação. Com esses dados não consigo provar que o atraso é a única causa da nota baixa.
 
@@ -36,29 +36,29 @@ flowchart LR
 
 ## Decisões que tomei
 
-**Agregar antes de juntar.** Um pedido pode ter vários itens e vários pagamentos. Juntar as duas tabelas direto multiplicaria as linhas e inflaria o faturamento. Por isso somo cada uma por pedido na camada intermediate.
+**Agreguei antes de juntar.** Um pedido pode ter vários itens e vários pagamentos. Se eu juntasse as duas tabelas direto, multiplicaria as linhas e inflaria o faturamento. Por isso somo cada uma por pedido na camada intermediate.
 
-**Cliente é o `customer_unique_id`.** A Olist gera um `customer_id` novo a cada pedido. Se eu usasse ele, pareceria que nenhum cliente voltou.
+**Usei o `customer_unique_id` como cliente.** A Olist gera um `customer_id` novo a cada pedido. Se eu usasse ele, pareceria que nenhum cliente voltou.
 
-**Uma nota por pedido.** 547 pedidos têm mais de uma avaliação. Fico com a da resposta mais recente.
+**Deixei uma nota por pedido.** Encontrei 547 pedidos com mais de uma avaliação e fico com a da resposta mais recente.
 
-**Atraso contado em dias, não em horas.** O prazo da Olist é uma data, então considerei no prazo qualquer entrega feita no dia combinado.
+**Contei o atraso em dias, não em horas.** O prazo da Olist é uma data, então considerei no prazo qualquer entrega feita no dia combinado.
 
-## Testes
+## Como eu testei
 
 Além de chaves únicas, nulos, valores aceitos e relacionamentos, escrevi testes para as minhas próprias regras:
 
-| Teste | O que garante | Resultado |
+| Teste | O que eu garanto | Resultado |
 |---|---|---|
-| `faturamento_bate_com_a_fonte` | Nenhum join duplicou ou perdeu valor | passa |
+| `faturamento_bate_com_a_fonte` | Não dupliquei nem perdi valor nos joins | passa |
 | `item_unico_por_pedido` | Uma linha por item | passa |
 | `entrega_nao_vem_antes_da_compra` | Datas coerentes | passa |
 | `pagamento_bate_com_itens` | Valor pago fecha com itens e frete | aviso em 324 pedidos |
 | `entregue_tem_data` | Pedido entregue tem data de entrega | aviso em 8 pedidos |
 
-Os dois avisos são problemas que já vêm da fonte. Deixei como aviso para continuarem visíveis sem travar a execução.
+Os dois avisos são problemas que já recebi assim da fonte. Deixei como aviso para continuarem visíveis sem travar a execução.
 
-## Como rodar
+## Como rodar o meu projeto
 
 **No Kaggle:** deixei o [notebook público](https://www.kaggle.com/code/andeklekkdk/olist-com-dbt-e-duckdb), já com o dataset anexado. É só abrir, clicar em **Copy & Edit** e rodar tudo com a internet ligada.
 
@@ -83,11 +83,11 @@ dbt docs serve --profiles-dir .
 
 dbt, DuckDB, SQL, Python, Matplotlib e GitHub Actions.
 
-## Dados
+## De onde tirei os dados
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licença CC BY-NC-SA 4.0. Não subi os CSVs neste repositório.
 
-## Autor
+## Sobre mim
 
 Sou o **André Quintino**, estudante de Engenharia de Software na UMC.
 
