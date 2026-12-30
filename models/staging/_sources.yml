@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: olist
+    description: CSVs públicos da Olist, com pedidos de setembro de 2016 a outubro de 2018.
+    config:
+      # leio tudo como texto e converto na staging, assim o tipo não depende de adivinhação
+      meta:
+        external_location: "read_csv('{{ env_var('OLIST_DIR', 'data/raw') }}/{identifier}.csv', header=true, all_varchar=true, quote='\"', escape='\"')"
+    tables:
+      - name: pedidos
+        identifier: olist_orders_dataset
+      - name: itens
+        identifier: olist_order_items_dataset
+      - name: pagamentos
+        identifier: olist_order_payments_dataset
+      - name: avaliacoes
+        identifier: olist_order_reviews_dataset
+      - name: clientes
+        identifier: olist_customers_dataset
+      - name: produtos
+        identifier: olist_products_dataset
+      - name: vendedores
+        identifier: olist_sellers_dataset
