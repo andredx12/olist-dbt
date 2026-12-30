@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: int_itens_por_pedido
-    description: Itens somados por pedido, para juntar com pagamentos sem multiplicar linhas.
+    description: Somo os itens por pedido, para juntar com pagamentos sem multiplicar linhas.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]
   - name: int_pagamentos_por_pedido
-    description: Pagamentos somados por pedido.
+    description: Somo os pagamentos por pedido.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]
   - name: int_avaliacao_por_pedido
-    description: Uma nota por pedido, a da resposta mais recente.
+    description: Fico com uma nota por pedido, a da resposta mais recente.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]
   - name: int_entregas
-    description: Prazo e atraso dos pedidos entregues.
+    description: Calculo o prazo e o atraso dos pedidos entregues.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]

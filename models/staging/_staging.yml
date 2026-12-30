@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_pedidos
-    description: Um registro por pedido, com as datas já convertidas.
+    description: Deixo um registro por pedido, com as datas já convertidas.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]
@@ -20,7 +20,7 @@ models:
         data_tests: [not_null]
 
   - name: stg_itens
-    description: Um registro por item de pedido.
+    description: Deixo um registro por item de pedido.
     columns:
       - name: pedido_id
         data_tests:
@@ -39,7 +39,7 @@ models:
         data_tests: [not_null]
 
   - name: stg_pagamentos
-    description: Um registro por pagamento. Um pedido pode ter vários, por exemplo voucher e cartão.
+    description: Deixo um registro por pagamento. Um pedido pode ter vários, por exemplo voucher e cartão.
     columns:
       - name: pedido_id
         data_tests: [not_null]
@@ -50,7 +50,7 @@ models:
                 values: [credit_card, boleto, voucher, debit_card, not_defined]
 
   - name: stg_avaliacoes
-    description: Avaliações como vieram da fonte. O mesmo pedido pode ter mais de uma.
+    description: Mantenho as avaliações como vieram da fonte. O mesmo pedido pode ter mais de uma.
     columns:
       - name: nota
         data_tests:

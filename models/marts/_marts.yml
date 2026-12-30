@@ -2,16 +2,16 @@ version: 2
 
 models:
   - name: fct_pedidos
-    description: Um registro por pedido, com valores, entrega e nota.
+    description: Junto em um registro por pedido os valores, a entrega e a nota.
     columns:
       - name: pedido_id
         data_tests: [unique, not_null]
       - name: cliente_id
         data_tests: [not_null]
       - name: dias_atraso
-        description: Dias depois do prazo. Negativo quando chegou antes.
+        description: Conto os dias depois do prazo. Fica negativo quando chegou antes.
   - name: fct_itens
-    description: Um registro por item vendido.
+    description: Deixo um registro por item vendido.
     columns:
       - name: pedido_id
         data_tests:
@@ -27,7 +27,7 @@ models:
           - relationships:
               arguments: {to: ref('dim_vendedor'), field: vendedor_id}
   - name: dim_cliente
-    description: Uma linha por pessoa com pedido entregue, com recência, frequência e valor.
+    description: Calculo recência, frequência e valor de cada pessoa com pedido entregue.
     columns:
       - name: cliente_id
         data_tests: [unique, not_null]
@@ -40,12 +40,12 @@ models:
       - name: vendedor_id
         data_tests: [unique, not_null]
   - name: mart_vendas_mensais
-    description: Faturamento (sem frete), ticket e atraso por mês da compra, só pedidos entregues.
+    description: Calculo faturamento (sem frete), ticket e atraso por mês da compra, só com pedidos entregues.
     columns:
       - name: mes
         data_tests: [unique, not_null]
   - name: mart_atraso_avaliacao
-    description: Nota média por faixa de atraso.
+    description: Calculo a nota média por faixa de atraso.
     columns:
       - name: faixa
         data_tests: [unique, not_null]

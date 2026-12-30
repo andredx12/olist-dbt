@@ -7,7 +7,7 @@ referencia as (
     select max(data_compra) as hoje from pedidos
 )
 
--- recência, frequência e valor por pessoa, contando só pedidos entregues
+-- calculo recência, frequência e valor por pessoa, contando só pedidos entregues
 select
     cliente_id,
     arg_max(uf_cliente, data_compra)                as uf,

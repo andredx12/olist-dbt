@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: olist
-    description: CSVs públicos da Olist, com pedidos de setembro de 2016 a outubro de 2018.
+    description: Uso os CSVs públicos da Olist, com pedidos de setembro de 2016 a outubro de 2018.
     config:
       # leio tudo como texto e converto na staging, assim o tipo não depende de adivinhação
       meta:
